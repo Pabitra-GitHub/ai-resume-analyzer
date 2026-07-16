@@ -1,86 +1,72 @@
 🚀 Advanced AI Resume Analyzer & Career Coach
-An intelligent, high-speed ATS (Applicant Tracking System) simulator and career coaching tool built with Python, Gradio, and Google's Gemini 3.5 Flash.
+This project is an AI-powered tool designed to help candidates optimize their resumes for specific job descriptions. By leveraging the Gemini API and a user-friendly Gradio interface, the application acts as a strict Applicant Tracking System (ATS) and an expert technical recruiter to provide actionable feedback.
 
-This application takes a candidate's PDF resume and a target Job Description (JD), and provides a comprehensive, actionable analysis to help job seekers land their dream roles. It also includes company-specific interview preparation and ready-to-use resume rewrites.
+📁 Project Structure
+This repository contains three main files representing different stages and utilities of the project:
 
-✨ Features
-📊 ATS Scoring: Get an overall match percentage based on strict ATS simulation.
+test_models.py: A lightweight utility script used to verify your Gemini API key and list all available models that support content generation. It uses the legacy google.generativeai SDK.
 
-🚩 Skill Gap Analysis: Quickly identify missing or weak skills compared to the JD.
+appversion1.py (Missing from initial upload): The initial version of the AI Resume Analyzer. [Add a brief description here of what makes v1 different from v2, such as using older UI components or a different prompting structure].
 
-🔬 Critical Line-by-Line Review: Analyzes the 5-7 most critical lines in your resume affecting your score and provides two highly-enhanced, pro-level rewrite options for easy copy-pasting.
+appversion2.py: The current, advanced version of the application. It utilizes the new google.genai SDK, Gradio 6.0 features, and advanced JSON-structured prompting to deliver a comprehensive dashboard of career advice.
 
-📝 Auto-Cover Letter Generator: Generates a highly professional, well-structured cover letter tailored specifically to the JD and your experience.
+✨ Features (Version 2)
+When a user uploads a PDF resume and pastes a Job Description (JD), the app generates:
 
-🎯 Targeted Interview Prep: Enter a target company name (e.g., Google, Amazon) to generate customized interview questions based on the company culture and the job description.
+📊 Overall ATS Match Score: A percentage score indicating how well the resume matches the JD.
 
-⚡ Blazing Fast: Powered by gemini-3.5-flash for high-speed, deeply reasoned analysis.
+🚩 Skill Gap Analysis: A breakdown of missing or weak skills required by the JD.
 
-🛠️ Tech Stack
-Language: Python 3.x
+💡 High-Level Suggestions: Actionable advice to improve the overall structure and content of the resume.
 
-UI Framework: Gradio 6.0+
+🔬 Line-by-Line Critical Review: A deep dive into the 5-7 most critical lines affecting the ATS score, complete with positive/negative impact assessments and professional, copy-paste-ready rewrite suggestions.
 
-AI Model: Google Gemini API (google-genai SDK)
+📝 Auto-Cover Letter: A highly professional, tailored cover letter drafting bridging the candidate's experience to the target role.
 
-PDF Parsing: pypdf
+🎯 Interview Prep: Anticipated interview questions tailored specifically to the target company's culture and the specific job description.
 
-💻 Installation & Setup
-Follow these steps to run the project on your local machine.
+🛠️ Installation & Setup
+Prerequisites
+Ensure you have Python 3.8+ installed. You will also need a valid Google Gemini API Key.
 
-1. Clone the repository
+1. Install Dependencies
+Run the following command to install the required Python libraries:
+
 Bash
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY_NAME.git
-cd YOUR_REPOSITORY_NAME
-(Note: Replace YOUR_USERNAME and YOUR_REPOSITORY_NAME with your actual GitHub details).
-
-2. Create and activate a Virtual Environment
-It is recommended to use a virtual environment to manage dependencies.
+pip install gradio google-genai pypdf
+2. Configure Your API Key
+For security reasons, do not hardcode your API key into the script. Set it as an environment variable in your terminal before running the app:
 
 Windows:
 
-python -m venv venv
-venv\Scripts\activate
-
+DOS
+set GEMINI_API_KEY=your_api_key_here
 Mac/Linux:
 
-python3 -m venv venv
-source venv/bin/activate
 
-3. Install Requirements
-Install all the necessary Python packages using the requirements.txt file:
-pip install -r requirements.txt
+export GEMINI_API_KEY="your_api_key_here"
+(Note: You will need to modify appversion2.py to pull this key using import os and os.environ.get("GEMINI_API_KEY") instead of pasting it directly in the code).
 
-4. Setup your Gemini API Key
-You need a free Google Gemini API key to run the AI engine.
+💻 Usage
+To test your API key and check available models, run:
 
-Get your API key from Google AI Studio.
 
-Open appversion2.py (or whatever your main script is named).
+python test_models.py
+To launch the main web application, run:
 
-Find the my_api_key variable at the top of the file and paste your key:
 
-Python
-my_api_key = "YOUR_ACTUAL_API_KEY_HERE"
-⚠️ SECURITY WARNING: NEVER upload your real API key to GitHub. If you are pushing your code to a public repository, make sure to remove your key from the code first, or use environment variables (.env).
-
-5. Run the Application
-Start the Gradio web server:
-
-Bash
 python appversion2.py
-The terminal will provide a local URL (usually [http://127.0.0.1:7860](http://127.0.0.1:7860)). Click the link to open the app in your web browser!
+Open the local URL provided in your terminal (usually http://127.0.0.1:7860).
 
-🎯 How to Use
-Upload your resume in .pdf format.
+Upload your PDF resume, paste the target Job Description, and optionally enter the Target Company name.
 
-Paste the full Job Description into the text box.
+Click "🔍 Analyze Profile" and wait ~15-30 seconds for the AI to generate your personalized career report across the interactive tabs.
 
-(Optional) Enter the name of the Target Company to get customized interview questions.
+🔧 Technologies Used
+Python: Core programming language.
 
-Click "🔍 Analyze Profile" and wait ~15-30 seconds for the AI to process the data.
+Gradio (v6.0+): Framework for building the interactive web UI.
 
-Browse the tabs to view your ATS Score, Skill Gaps, Cover Letter, and Line-by-Line rewrites.
+Google Gemini API (google.genai): The underlying Large Language Model providing the analysis and generation.
 
-🤝 Contributing
-Contributions, issues, and feature requests are welcome! Feel free to check the issues page if you want to contribute.
+PyPDF: Used for extracting readable text from uploaded PDF resume files.
