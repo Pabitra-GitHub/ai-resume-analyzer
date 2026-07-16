@@ -39,19 +39,18 @@ It is recommended to use a virtual environment to manage dependencies.
 
 Windows:
 
-Bash
 python -m venv venv
 venv\Scripts\activate
+
 Mac/Linux:
 
-Bash
 python3 -m venv venv
 source venv/bin/activate
+
 3. Install Requirements
 Install all the necessary Python packages using the requirements.txt file:
-
-Bash
 pip install -r requirements.txt
+
 4. Setup your Gemini API Key
 You need a free Google Gemini API key to run the AI engine.
 
