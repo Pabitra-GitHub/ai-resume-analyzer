@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADVANCED RESUME ANALYSIS Command</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <!-- Background VFX Glow Elements -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+
+    <header>
+        <h1 class="glow-text">ADVANCED RESUME ANALYSIS</h1>
+        <p class="subtitle">Next-Gen Resume Diagnostic & Hyper-Optimization Platform</p>
+    </header>
+
+    <main class="dashboard">
+        <!-- Input Terminal -->
+        <section class="panel input-panel" id="input-terminal">
+            <div class="panel-header">⚡ SYSTEM INPUT CHANNELS</div>
+            <form id="analyzer-form">
+                
+                <div class="form-group">
+                    <label>RESUME MATRIX (PDF)</label>
+                    <div id="drop-zone" class="drop-zone">
+                        <div class="drop-zone-content">
+                            <span class="icon">🛸</span>
+                            <p>Drag & Drop Resume PDF or <span class="highlight">Browse File</span></p>
+                            <span class="file-info" id="file-info">No file staged</span>
+                        </div>
+                        <input type="file" id="resume" name="resume" accept=".pdf" required style="display: none;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="jd_text">TARGET JOB SPECIFICATION (JD)</label>
+                    <textarea id="jd_text" name="jd_text" rows="7" placeholder="Paste job description parameters here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="company_name">TARGET ENTERPRISE NODE (OPTIONAL)</label>
+                    <input type="text" id="company_name" name="company_name" placeholder="e.g. Google, Apple, Stripe... (Leave blank to hide interview prep)">
+                </div>
+
+                <button type="submit" id="submit-btn">RUN METRIC DIAGNOSTIC</button>
+            </form>
+
+            <div id="scanner-container" class="scanner-container hidden">
+                <div class="scanner-bar"></div>
+                <p class="scanning-text">SCANNING ARCHITECTURE... PROCESSING CORE DATA</p>
+            </div>
+            <div id="error-message" class="hidden"></div>
+        </section>
+
+        <!-- Output Analytics Terminal -->
+        <section class="panel output-panel hidden" id="results-container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'ats')">📊 VECTOR MATRIX</button>
+                <button class="tab-btn" onclick="openTab(event, 'critical')">🔬 LINE DIAGNOSTICS</button>
+                <button class="tab-btn" onclick="openTab(event, 'cover-letter')">📝 COVERT LETTER</button>
+                <!-- Added ID for dynamic hiding -->
+                <button class="tab-btn" id="tab-btn-interview" onclick="openTab(event, 'interview')">🎯 INTERVIEW PREP</button>
+            </div>
+
+            <div id="ats" class="tab-content active">
+                <div class="dashboard-hero">
+                    <div class="gauge-container">
+                        <svg class="radial-gauge" viewBox="0 0 120 120">
+                            <circle class="bg-circle" cx="60" cy="60" r="50"></circle>
+                            <circle class="progress-circle" id="gauge-progress" cx="60" cy="60" r="50"></circle>
+                        </svg>
+                        <div class="gauge-text" id="ats-score">0%</div>
+                    </div>
+                    
+                    <div class="hero-stats">
+                        <h3>ATS COMPATIBILITY RATING</h3>
+                        <p>Core matching score based on multi-layered neural text analysis matching.</p>
+                    </div>
+                </div>
+
+                <div class="keyword-matrix">
+                    <div class="kw-panel matched-panel">
+                        <h4>INTEGRATED KEYWORDS MAP</h4>
+                        <div class="badge-container" id="matched-keywords"></div>
+                    </div>
+                    <div class="kw-panel missing-panel">
+                        <h4>CRITICAL KEYWORD DEFICITS</h4>
+                        <div class="badge-container" id="missing-keywords"></div>
+                    </div>
+                </div>
+
+                <div class="analysis-grid">
+                    <div class="glass-card">
+                        <h4>🚩 SKILL GAP ISOLATION</h4>
+                        <div id="skill-gap" class="markdown-body"></div>
+                    </div>
+                    <div class="glass-card">
+                        <h4>💡 OPTIMIZATION PROTOCOLS</h4>
+                        <div id="suggestions" class="markdown-body"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="critical" class="tab-content">
+                <h3>STRUCTURAL RADAR METRICS</h3>
+                <p>Specific high-impact optimizations isolated for maximum parsing conversion rate.</p>
+                <div id="line-review"></div>
+            </div>
+
+            <div id="cover-letter" class="tab-content">
+                <h3>TAILORED STRATEGIC COVER LETTER</h3>
+                <textarea id="cover-letter-text" rows="18" readonly></textarea>
+            </div>
+
+            <div id="interview" class="tab-content">
+                <h3>PREDICTIVE CULTURAL INTERVIEW NODES</h3>
+                <div id="interview-prep" class="markdown-body"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>
