@@ -10,7 +10,7 @@ import io
 import re
 
 # 👇 PASTE YOUR API KEY HERE 👇
-my_api_key = "AQ.Ab8RN6ImgNUK6bNC32eq-_7ApUnyNW1qB9WLks8SkIkgChD6dQ"
+my_api_key = "Your API Key"
 
 client = genai.Client(api_key=my_api_key)
 app = FastAPI()
