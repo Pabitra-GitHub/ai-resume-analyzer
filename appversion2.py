@@ -5,7 +5,7 @@ from pypdf import PdfReader
 import json
 
 # 👇 YAHAN APNI NAYI API KEY PASTE KAREIN 👇
-my_api_key = "AQ.Ab8RN6ImgNUK6bNC32eq-_7ApUnyNW1qB9WLks8SkIkgChD6dQ"
+my_api_key = "Your API Key"
 
 # 1. NEW GEMINI SDK CLIENT INITIALIZATION
 client = genai.Client(api_key=my_api_key)
