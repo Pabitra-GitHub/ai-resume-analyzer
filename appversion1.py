@@ -4,7 +4,7 @@ from pypdf import PdfReader
 import os
 
 # Configure your API Key using the new SDK
-client = genai.Client(api_key="AQ.Ab8RN6ImgNUK6bNC32eq-_7ApUnyNW1qB9WLks8SkIkgChD6dQ")
+client = genai.Client(api_key="Your API Key")
 
 
 def extract_text(pdf_file):
