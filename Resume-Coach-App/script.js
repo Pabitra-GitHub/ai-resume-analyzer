@@ -1,5 +1,5 @@
 // 👇 YOUR ACTIVE API KEY 👇
-const GEMINI_API_KEY = "AQ.Ab8RN6ImgNUK6bNC32eq-_7ApUnyNW1qB9WLks8SkIkgChD6dQ"; 
+const GEMINI_API_KEY = "YOUR API KEY"; 
 
 // Configure PDF.js worker
 pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
