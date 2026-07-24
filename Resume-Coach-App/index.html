@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Resume Coach</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- PDF Reading Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+    <!-- Markdown to HTML Library -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</head>
+<body>
+    <!-- Apple Liquid Glass Background Animation -->
+    <div class="liquid-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <header>
+        <h1>Smart Resume Coach</h1>
+        <p class="subtitle">Simple, clear, and powerful resume improvements without complicated tech terms.</p>
+    </header>
+
+    <main class="dashboard">
+        <!-- Input Area -->
+        <section class="glass-panel input-panel">
+            <div class="panel-header">Upload Your Details</div>
+            <form id="analyzer-form">
+                
+                <div class="form-group">
+                    <label>Your Resume (PDF)</label>
+                    <div id="drop-zone" class="drop-zone">
+                        <div class="drop-zone-content">
+                            <span class="icon">📄</span>
+                            <p>Drag & Drop your PDF here or <span class="highlight">Click to Browse</span></p>
+                            <span class="file-info" id="file-info">No file selected</span>
+                        </div>
+                        <input type="file" id="resume" name="resume" accept=".pdf" required style="display: none;">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="jd_text">Job Description</label>
+                    <textarea id="jd_text" name="jd_text" rows="6" placeholder="Paste the job requirements here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="company_name">Company Name (Optional)</label>
+                    <input type="text" id="company_name" name="company_name" placeholder="e.g. Google, Amazon (Needed for Interview Guide)">
+                </div>
+
+                <button type="submit" id="submit-btn" class="apple-btn">Analyze My Resume</button>
+            </form>
+
+            <div id="scanner-container" class="scanner-container hidden">
+                <div class="spinner"></div>
+                <p>Checking document and simplifying advice...</p>
+            </div>
+            <div id="error-message" class="error-box hidden"></div>
+        </section>
+
+        <!-- Output Area -->
+        <section class="glass-panel output-panel hidden" id="results-container">
+            <div class="tabs">
+                <button class="tab-btn active" onclick="openTab(event, 'ats')">📊 Resume Score</button>
+                <button class="tab-btn" onclick="openTab(event, 'fixes')">🔬 Section Fixes</button>
+                <button class="tab-btn" onclick="openTab(event, 'cover-letter')">📝 Smart Cover Letter</button>
+                <button class="tab-btn" id="tab-btn-interview" onclick="openTab(event, 'interview')">🎯 Interview Guide</button>
+            </div>
+
+            <!-- Tab 1: Resume Score -->
+            <div id="ats" class="tab-content active">
+                <div class="score-card-container">
+                    <div class="score-circle">
+                        <span id="ats-score">0%</span>
+                    </div>
+                    <div class="score-text">
+                        <h3>Match Score</h3>
+                        <p>How well your resume fits this specific job.</p>
+                    </div>
+                </div>
+
+                <div class="keyword-section">
+                    <div class="kw-box matched">
+                        <h4>✅ Keywords Found</h4>
+                        <div class="badge-container" id="matched-keywords"></div>
+                    </div>
+                    <div class="kw-box missing">
+                        <h4>❌ Keywords Missing</h4>
+                        <div class="badge-container" id="missing-keywords"></div>
+                    </div>
+                </div>
+
+                <div class="text-boxes">
+                    <div class="info-box">
+                        <h4>Skills You Need to Add/Learn</h4>
+                        <div id="skill-gap" class="markdown-body"></div>
+                    </div>
+                    <div class="info-box">
+                        <h4>General Easy Tips</h4>
+                        <div id="suggestions" class="markdown-body"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tab 2: Section Fixes -->
+            <div id="fixes" class="tab-content">
+                <h3>Section-by-Section Advice</h3>
+                <p>Simple tips to fix specific parts of your resume, from your photo to your experience.</p>
+                <div id="line-review"></div>
+            </div>
+
+            <!-- Tab 3: Cover Letter -->
+            <div id="cover-letter" class="tab-content">
+                <h3>Your Personalized Cover Letter</h3>
+                <p>A highly attractive, ready-to-use letter. Copy and tweak to match your style.</p>
+                <div id="cover-letter-text" class="markdown-body cover-letter-box"></div>
+            </div>
+
+            <!-- Tab 4: Interview Guide -->
+            <div id="interview" class="tab-content">
+                <h3>Interview Preparation (All Rounds)</h3>
+                <p>From Aptitude to HR: Questions and simple answers for this specific company.</p>
+                <div id="interview-prep" class="markdown-body"></div>
+                
+                <div style="text-align: center; margin-top: 20px;">
+                    <button id="more-questions-btn" class="apple-btn secondary-btn">Generate More Questions</button>
+                    <p id="more-questions-loading" class="hidden" style="margin-top: 10px; font-size: 0.9rem;">Thinking of more questions...</p>
+                </div>
+                <div id="more-questions-container" class="markdown-body" style="margin-top: 20px;"></div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
